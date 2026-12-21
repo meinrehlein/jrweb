@@ -15,9 +15,6 @@ npm run preview   # serves dist/ like the live site
 
 Needs Node.js (installed with Homebrew: `node` v25). Netlify builds with `NODE_VERSION = 18` (`netlify.toml`).
 
-> **Known problem:** `npm run build` currently fails at `/departures` (see *HVV departures* below), so Netlify
-> keeps serving the last version that built. `npm run dev` works for every other page.
-
 ## How the site is built
 
 | Page | File | Shows |
@@ -27,8 +24,6 @@ Needs Node.js (installed with Homebrew: `node` v25). Netlify builds with `NODE_V
 | `/video-light-camera` | `src/pages/video-light-camera.astro` | projects with `category: C`, sorted by `order_video` |
 | `/contact` | `src/pages/contact.astro` | e-mail (click to copy) and a contact form (Netlify Forms, honeypot against spam) |
 | `/admin` | `src/pages/admin.html` + `public/admin/config.yml` | the content editor (Decap CMS) |
-| `/departures` + `/api/hvv` | `src/pages/departures.astro`, `src/pages/api/hvv.js` | HVV departures via the Geofox API |
-| `/streamcontrol`, `/streamopenclose` | `src/pages/*.astro` | big buttons that send MQTT commands to a stream setup |
 | `/404` | `src/pages/404.astro` | not-found page |
 
 Only projects with `online: true` are shown. Every page is a grid of **project cards**
@@ -80,13 +75,7 @@ The live site only changes after a commit on `version9` has **built successfully
 
 ## Things to fix
 
-- **The MQTT login of the HiveMQ broker is in plain text** in `src/pages/streamcontrol.astro` and
-  `streamopenclose.astro` — in this public repository and in the page source of the published site. Change the
-  password at HiveMQ, and give the browser pages an account that may only publish to `streamcontrol/actions`.
-- **HVV departures break the build:** `departures.astro` fetches `/api/hvv` while the site is being built as
-  static files, where there is no server to answer (`Failed to parse URL from /api/hvv`). Either fetch it in the
-  browser (a `<script>` on the page), or render these two routes on demand (`export const prerender = false` plus
-  the Netlify adapter `@astrojs/netlify`). The Geofox password stays a Netlify environment variable
-  (`HOCHBAHN_PASS`), which is right.
+- The HiveMQ MQTT login of the removed stream-control pages is still in the git history of this public repository: delete that HiveMQ account (or change its password) if it is still in use.
+- The Netlify environment variable `HOCHBAHN_PASS` (HVV departures, removed) is no longer needed.
 - Leftovers: `src/pages/contact copy.astro` (published as `/contact copy/`), the folder `jrweb/` with an old
   `global.css`, and several `codex/…` branches on GitHub.
