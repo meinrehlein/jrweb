@@ -10,6 +10,8 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 import "@fontsource/open-sans/400.css";
+import settings from "../data/settings.json";
+import { siteCss, grainConfig, type Settings } from "../lib/siteStyle";
 import openSansWoff2 from "@fontsource/open-sans/files/open-sans-latin-400-normal.woff2";
 
 type Props = {
@@ -18,6 +20,9 @@ type Props = {
 };
 
 const { title, description = "Jannis Reinelt" } = Astro.props;
+// the look set in the editor (/edit → Layout, Grain), saved in src/data/settings.json
+const css = siteCss(settings as Settings);
+const grain = grainConfig(settings as Settings);
 
 // Current page value (/home, /about, /404 ...)
 const currentPage =
@@ -49,6 +54,8 @@ const currentPage =
         ],
       }}
     />
+    <style is:inline id="site-settings" set:html={css}></style>
+    <script is:inline define:vars={{ grain }}>window.__SITE_GRAIN = grain;</script>
     <ClientRouter />
 <script src="https://analytics.ahrefs.com/analytics.js" data-key="1+P2A5cB5dSxeYIHQdJ3hA" async></script>
   </head>
@@ -57,6 +64,7 @@ const currentPage =
     <Header />
     <slot />
 <!-- BaseLayout.astro — just before </body> -->
+<script src="/scripts/grain.js" is:inline></script>
 <script src={`/scripts/initVideo.js?v=${Date.now()}`} type="module" is:inline></script>
 <script id="hlsjs" src="https://cdn.jsdelivr.net/npm/hls.js@1.5.11/dist/hls.min.js" defer></script>
 <script src="/scripts/themeToggle.js" type="module" is:inline></script>
@@ -65,6 +73,10 @@ const currentPage =
 <script src="/scripts/mailcopy.js" type="module" is:inline></script>
 
  <Footer/>
+<script>
+  // edit mode (switched on at /edit, after the GitHub login at /admin): loads the editor only then
+  if (localStorage.getItem("jr-edit") === "1") import("../scripts/editor");
+</script>
   </body>
  
 </html>

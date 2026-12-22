@@ -1,0 +1,32 @@
+{
+  "layout": {
+    "marginDesktop": 10,
+    "marginMobile": 2,
+    "fontSize": 14,
+    "fontSizeMobile": 3.1,
+    "fontFamily": "PT Sans",
+    "cardWidth": 26.1,
+    "cardGap": 1,
+    "gridTop": 5,
+    "cardBorder": 1,
+    "cardRadius": 0,
+    "cardShadow": true,
+    "cardBackground": "solid",
+    "textAlign": "justify",
+    "textPadding": 2,
+    "lineHeight": 1.2
+  },
+  "colors": {
+    "light": { "text": "#000000", "textAlt": "#6a6a6a", "bg": "#ffffff", "border": "#000000", "link": "#000000", "linkHover": "#ee2a2a" },
+    "dark": { "text": "#ffffff", "textAlt": "#999999", "bg": "#000000", "border": "#ffffff", "link": "#ffffff", "linkHover": "#ee2a2a" }
+  },
+  "grain": {
+    "enabled": true,
+    "visitorToggle": true,
+    "mode": "static",
+    "grain": 1.5,
+    "speed": 1,
+    "light": { "base": 0.9, "amp": 0.14 },
+    "dark": { "base": 0.11, "amp": 0.2 }
+  }
+}

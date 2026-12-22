@@ -74,3 +74,63 @@ collections:
       - { label: "Body (EN)", name: "body_en", widget: "markdown", required: false }
       - { label: "Created", name: "created", widget: "hidden", default: "{{commit_date}}" }
       - { label: "Updated", name: "updated", widget: "hidden", default: "{{commit_date}}" }
+
+  # the look of the site — also adjustable live on the pages in edit mode (/edit)
+  - name: "site"
+    label: "Site settings"
+    files:
+      - name: "settings"
+        label: "Layout and grain"
+        file: "src/data/settings.json"
+        format: "json"
+        fields:
+          - label: "Layout"
+            name: "layout"
+            widget: "object"
+            fields:
+              - { label: "Side margins, computer (vw)", name: "marginDesktop", widget: "number", value_type: "float", min: 0, max: 30 }
+              - { label: "Side margins, phone (vw)", name: "marginMobile", widget: "number", value_type: "float", min: 0, max: 15 }
+              - { label: "Text size, computer (px)", name: "fontSize", widget: "number", value_type: "float", min: 10, max: 24 }
+              - { label: "Text size, phone (vw)", name: "fontSizeMobile", widget: "number", value_type: "float", min: 2, max: 6 }
+              - { label: "Font", name: "fontFamily", widget: "select", options: ["PT Sans", "Open Sans", "system-ui", "Helvetica Neue", "Georgia", "Times New Roman", "Courier New"] }
+              - { label: "Card width (rem)", name: "cardWidth", widget: "number", value_type: "float", min: 12, max: 50 }
+              - { label: "Space between cards (rem)", name: "cardGap", widget: "number", value_type: "float", min: 0, max: 8 }
+              - { label: "Space above the cards (rem)", name: "gridTop", widget: "number", value_type: "float", min: 0, max: 15 }
+              - { label: "Card border (px)", name: "cardBorder", widget: "number", value_type: "int", min: 0, max: 6 }
+              - { label: "Rounded corners (px)", name: "cardRadius", widget: "number", value_type: "int", min: 0, max: 40 }
+              - { label: "Card shadow", name: "cardShadow", widget: "boolean" }
+              - { label: "Card background", name: "cardBackground", widget: "select", options: ["solid", "transparent"] }
+              - { label: "Text alignment in cards", name: "textAlign", widget: "select", options: ["justify", "left", "center"] }
+              - { label: "Inner margin of text cards (rem)", name: "textPadding", widget: "number", value_type: "float", min: 0, max: 6 }
+              - { label: "Line height", name: "lineHeight", widget: "number", value_type: "float", min: 0.9, max: 2 }
+          - label: "Colors"
+            name: "colors"
+            widget: "object"
+            fields:
+              - label: "Light"
+                name: "light"
+                widget: "object"
+                fields: &colorfields
+                  - { label: "Text", name: "text", widget: "color" }
+                  - { label: "Text, quiet", name: "textAlt", widget: "color" }
+                  - { label: "Background", name: "bg", widget: "color" }
+                  - { label: "Borders", name: "border", widget: "color" }
+                  - { label: "Links", name: "link", widget: "color" }
+                  - { label: "Links, pointed at", name: "linkHover", widget: "color" }
+              - { label: "Dark", name: "dark", widget: "object", fields: *colorfields }
+          - label: "Grain background"
+            name: "grain"
+            widget: "object"
+            fields:
+              - { label: "On", name: "enabled", widget: "boolean" }
+              - { label: "Visitors can switch it off", name: "visitorToggle", widget: "boolean" }
+              - { label: "Kind", name: "mode", widget: "select", options: ["static", "drift", "scrub", "smoke"] }
+              - { label: "Grain size (px)", name: "grain", widget: "number", value_type: "float", min: 1, max: 6 }
+              - { label: "Change with movement (×)", name: "speed", widget: "number", value_type: "float", min: 0, max: 5 }
+              - label: "Light theme"
+                name: "light"
+                widget: "object"
+                fields: &tonefields
+                  - { label: "Brightness (0–1)", name: "base", widget: "number", value_type: "float", min: 0, max: 1 }
+                  - { label: "Strength (0–0.6)", name: "amp", widget: "number", value_type: "float", min: 0, max: 0.6 }
+              - { label: "Dark theme", name: "dark", widget: "object", fields: *tonefields }

@@ -34,6 +34,8 @@ Only projects with `online: true` are shown. Every page is a grid of **project c
 - `video` — a [Mux](https://mux.com) video: `video` is the Mux playback ID (or a full URL), played as HLS;
   the poster is Mux's thumbnail at `startTime` seconds
 
+**Grain background** (`public/scripts/grain.js`): full-page WebGL noise that only changes while the mouse moves; settings in `src/data/settings.json` → `grain`; visitors can switch it off with the ◍ button next to the theme switch (remembered in the browser).
+
 Around it: `src/layouts/BaseLayout.astro` (head, SEO with `astro-seo`, header/footer), a preloader, smooth
 scrolling (Lenis, GSAP), and small scripts in `public/scripts/` — language toggle DE/EN (remembered in the
 browser), light/dark theme toggle, click-to-copy e-mail, video autoplay. Fonts: Open Sans (fontsource).
@@ -60,7 +62,13 @@ Astro reads them through the `projects` collection (`src/content.config.ts`), wh
 | `aspectRatio` | card shape, e.g. `1 / 1.417` |
 | `created`, `updated` | set automatically by the editor |
 
-There are **three ways to edit**, and they all change the same files in the GitHub repository:
+There are **four ways to edit**, and they all change the same files in the GitHub repository:
+
+0. **Directly on the website (edit mode)** — `/edit`: log in once at `/admin` (GitHub), then switch edit mode on. On every page a panel opens (`src/scripts/editor.ts`, loaded only in edit mode):
+   * **Content**: click a card → text DE/EN (Markdown, live preview), title, online, kind, category, order numbers, aspect ratio, Mux video, pictures (upload right away to `public/images/uploads`); new card; delete.
+   * **Layout**: side margins, text size (computer/phone), font, card width, spacing, border, corners, shadow, card background (solid or grain), text alignment, inner margin, line height, colors for light and dark — live on the page.
+   * **Grain**: on/off, visitors may switch it off, kind (static/drift/scrub/smoke), grain size, movement, brightness and strength for light and dark.
+   * **Save** commits to `version9` through the GitHub API with the content manager's login (kept in this browser); Netlify then builds (about 1–2 minutes). Layout and grain are in `src/data/settings.json` (also editable in the content manager: *Site settings*), turned into CSS by `src/lib/siteStyle.ts`.
 
 1. **Decap CMS at `https://jannisreinelt.netlify.app/admin`** (`public/admin/config.yml`): log in with GitHub; it
    shows all projects with filters (category, kind, online/offline), sorting and a search, an editor for every

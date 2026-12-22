@@ -9,7 +9,7 @@ export default defineConfig({
   },
   prefetch: true,
   site: 'https://jannisreinelt.netlify.app/',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes('/edit') })],
   experimental: {
     svg: true,
   },

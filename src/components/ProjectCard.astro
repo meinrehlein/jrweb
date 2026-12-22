@@ -23,6 +23,7 @@ const videoUrl = project.data.video
   class="project"
   style={`--image:url('${project.data.images?.[0]?.src ?? ""}'); --rect-aspect:${aspectRatio}`}
   data-name={nameFromFile}
+  data-file={project.filePath}
   aria-label={title}
 >
   {project.data.kind === "text" && (

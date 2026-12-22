@@ -1,0 +1,47 @@
+---
+// /edit — switch the website's edit mode on or off (edit cards, layout and grain directly on the pages).
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="Edit — Jannis Reinelt" description="Edit mode">
+  <section class="edit-page">
+    <h2>Edit the website</h2>
+    <p>Edit cards (text, pictures, order, online/offline), the layout and the grain background directly on the pages.
+       Changes show at once; <b>Save</b> puts them on GitHub and Netlify publishes them in about 1–2 minutes.</p>
+    <ol>
+      <li>Log in once with GitHub in the <a href="/admin/" target="_blank">content manager (/admin)</a> — the editor uses that login.</li>
+      <li>Then switch edit mode on here, and go to any page: a panel opens on the right; click a card to edit it.</li>
+    </ol>
+    <p id="edit-login"></p>
+    <div class="edit-buttons">
+      <button id="edit-on">Switch edit mode on</button>
+      <button id="edit-off">Switch it off</button>
+    </div>
+  </section>
+  <script is:inline>
+    (function () {
+      function token() {
+        for (const k of ["decap-cms-user", "netlify-cms-user"]) {
+          try { const u = JSON.parse(localStorage.getItem(k) || "null"); if (u && u.token) return true; } catch (e) {}
+        }
+        return false;
+      }
+      function show() {
+        const on = localStorage.getItem("jr-edit") === "1";
+        document.getElementById("edit-login").textContent =
+          (token() ? "Logged in with GitHub in this browser." : "Not logged in yet — use step 1 first.") +
+          (on ? " Edit mode is ON." : " Edit mode is off.");
+      }
+      document.getElementById("edit-on").onclick = function () { localStorage.setItem("jr-edit", "1"); location.href = "/"; };
+      document.getElementById("edit-off").onclick = function () { localStorage.removeItem("jr-edit"); show(); };
+      show();
+    })();
+  </script>
+</BaseLayout>
+
+<style>
+  .edit-page { max-width: 42rem; margin: 4rem auto; line-height: 1.5; }
+  .edit-page h2 { margin-bottom: 1.5rem; }
+  .edit-buttons { display: flex; gap: 1rem; margin-top: 1rem; }
+  .edit-buttons button { border: 1px solid var(--border-color); padding: .6rem 1rem; font-size: 1rem; }
+</style>

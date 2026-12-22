@@ -25,9 +25,9 @@ section {
     max-width: 100vw; /* Prevents overflow */
     box-sizing: border-box;
     grid-template-columns: repeat(auto-fill, var(--rect-width, 26.1rem));
-    gap: 1rem;
+    gap: var(--card-gap, 1rem);
     justify-content: center;
-    margin-top: 5rem;
+    margin-top: var(--grid-top, 5rem);
     margin-bottom: 2rem;
     min-height: 70vh;
 }
