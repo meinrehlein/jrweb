@@ -30,7 +30,11 @@ function findHlsUrl(video){
 }
 async function whenHlsReady(){
   const probe = document.createElement("video");
-  if (probe.canPlayType?.("application/vnd.apple.mpegurl")) return { useHlsJs: false };
+  // The browser's own HLS player only on Apple devices (Safari, every browser on iPhone/iPad), where it works.
+  // Chrome/Edge now also answer canPlayType("…mpegurl") with "maybe" but fail on these streams → hls.js there.
+  const ua = navigator.userAgent;
+  const apple = /iP(hone|ad|od)/.test(ua) || (/^((?!chrome|chromium|android|crios|fxios|edg).)*safari/i.test(ua));
+  if (apple && probe.canPlayType?.("application/vnd.apple.mpegurl")) return { useHlsJs: false };
 
   // already present?
   if (window.Hls && window.Hls.isSupported()) return { useHlsJs: true };
@@ -48,7 +52,8 @@ async function whenHlsReady(){
     tag.addEventListener("load", res, { once:true });
     tag.addEventListener("error", rej, { once:true });
   });
-  return { useHlsJs: !!(window.Hls && window.Hls.isSupported()) };
+  if (window.Hls && window.Hls.isSupported()) return { useHlsJs: true };
+  return { useHlsJs: false };   // no hls.js support: last resort, the browser's own player
 }
 function ensurePaused(video){
   video.autoplay = false;
