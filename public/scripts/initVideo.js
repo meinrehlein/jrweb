@@ -258,6 +258,8 @@ function setupHover(wrapper, video, api){
 async function initOne(wrapper){
   const video = wrapper.querySelector('video.project-video');
   if (!video) return;
+  if (wrapper.dataset.videoInit === '1') return;   // run() is called on several events: set each video up once
+  wrapper.dataset.videoInit = '1';
 
   ensurePaused(video);
   // Stable poster overlay: show until the first frame is ready, then keep video visible
